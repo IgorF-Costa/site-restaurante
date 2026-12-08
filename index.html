@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shari · Sushi, balcão e rodízio na Liberdade</title>
+  <meta name="description" content="Restaurante japonês na Liberdade: peixe que chega às 6h, balcão de sushiman, rodízio toda noite e delivery até 23h.">
+  <meta name="theme-color" content="#E5322B">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <!-- primeira pintura: nunca a página crua. O tema (?tema=) e a cor da abertura ligam aqui, antes de qualquer arquivo;
+       a folha do site vem em <link> (segura a pintura até chegar), nunca pelo JS. Ao trocar a paleta em tokens.css,
+       troque aqui a cor de fundo (a --cor-fria do tema, que é a cor da abertura). -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      // [cor da abertura (a --cor-fria), cor do navegador no celular (a --cor-hero)]
+      var temas = { shari: ['#1e3a8a', '#e5322b'], matcha: ['#6b2d1f', '#3d7a3a'], rosa: ['#34307a', '#d93f7a'] };
+      var t = new URLSearchParams(location.search).get('tema');
+      if (!temas[t]) t = 'shari';
+      if (t !== 'shari') d.dataset.tema = t;
+      d.style.backgroundColor = temas[t][0];
+      document.querySelector('meta[name="theme-color"]').content = temas[t][1];
+      d.classList.add('js');
+    })();
+  </script>
+  <style>body{margin:0}html:not(.assentou) .botao,html:not(.assentou) .nav a{transition:none!important}.js .loader [data-passo]{visibility:hidden}.loader__passo span:not(:first-child){display:none}</style>
+  <link rel="preload" as="image" href="./img/barca.webp" fetchpriority="high">
+  <script type="module" crossorigin src="./assets/index-P36pW82H.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C_Y_Z_fE.css">
+</head>
+<body>
+  <!-- Abertura (src/motion/loader.js): cada parte do desenho com data-passo entra na ordem, do jeito de data-jeito
+     (sobe, estala, cai ou desce), e a legenda troca para o <span> de mesmo número. Para outra cozinha, troque o SVG
+     (ou ponha o logo) e as legendas; o número de passos é livre. -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__box">
+    <svg class="nigiri" viewBox="0 0 240 170" role="img">
+      <ellipse class="nigiri__sombra" data-sombra cx="120" cy="150" rx="92" ry="10" />
+      <g class="nigiri__arroz" data-passo="1" data-jeito="sobe">
+        <path d="M34 112c0-30 34-50 86-50s86 20 86 50c0 20-28 32-86 32s-86-12-86-32z" />
+        <g class="nigiri__graos">
+          <ellipse cx="62" cy="108" rx="7" ry="4" transform="rotate(-20 62 108)" />
+          <ellipse cx="88" cy="124" rx="7" ry="4" transform="rotate(15 88 124)" />
+          <ellipse cx="120" cy="132" rx="7" ry="4" transform="rotate(-8 120 132)" />
+          <ellipse cx="152" cy="124" rx="7" ry="4" transform="rotate(22 152 124)" />
+          <ellipse cx="178" cy="110" rx="7" ry="4" transform="rotate(-25 178 110)" />
+          <ellipse cx="106" cy="114" rx="6" ry="3.5" transform="rotate(30 106 114)" />
+          <ellipse cx="138" cy="112" rx="6" ry="3.5" transform="rotate(-30 138 112)" />
+        </g>
+      </g>
+      <ellipse class="nigiri__wasabi" data-passo="2" data-jeito="estala" cx="120" cy="70" rx="20" ry="8" />
+      <g class="nigiri__peixe" data-passo="3" data-jeito="cai">
+        <clipPath id="peixe-forma"><path d="M22 92c10-38 58-60 112-56 50 4 84 26 86 50 1 10-8 14-20 12-40-6-96-2-148 8-20 4-34 0-30-14z" /></clipPath>
+        <path class="nigiri__salmao" d="M22 92c10-38 58-60 112-56 50 4 84 26 86 50 1 10-8 14-20 12-40-6-96-2-148 8-20 4-34 0-30-14z" />
+        <g clip-path="url(#peixe-forma)" class="nigiri__gordura">
+          <path d="M40 120 90 20" /><path d="M78 120 128 20" /><path d="M116 120 166 20" /><path d="M154 120 204 20" /><path d="M192 120 242 20" />
+        </g>
+        <path class="nigiri__contorno" d="M22 92c10-38 58-60 112-56 50 4 84 26 86 50 1 10-8 14-20 12-40-6-96-2-148 8-20 4-34 0-30-14z" />
+      </g>
+      <rect class="nigiri__nori" data-passo="4" data-jeito="desce" x="104" y="34" width="30" height="104" rx="4" transform="rotate(4 119 86)" />
+    </svg>
+    <p class="loader__passo" aria-live="polite"><span>Lavando o arroz…</span><span>Ralando o wasabi…</span><span>Cortando o salmão…</span><span>Itadakimasu!</span></p>
+  </div>
+  <svg class="loader__onda" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 0h1440v40c-120 50-240 70-360 50S840 20 720 40 480 110 360 100 120 30 0 60z" /></svg>
+</div>
+
+  <header class="nav">
+  <a class="nav__logo" href="#topo" aria-label="Shari, início">SHARI<span lang="ja">シャリ</span></a>
+  <nav class="nav__links" aria-label="Seções">
+    <a href="#cardapio" style="--r: -4deg">Cardápio</a>
+    <a href="#dia" style="--r: 3deg">Rodízio</a>
+    <a href="#visitar" style="--r: -2deg">Visitar</a>
+  </nav>
+  <a class="botao botao--tinta nav__cta" style="--r: -3deg" href="#visitar">Reservar mesa</a>
+</header>
+
+  <main>
+    <section class="hero" id="topo">
+  <canvas class="petalas" data-camada="fundo" aria-hidden="true"></canvas>
+  <div class="moldura" aria-hidden="true">
+    <span class="moldura__rotulo moldura__rotulo--a">01 — 06</span>
+    <span class="moldura__rotulo moldura__rotulo--b" lang="ja">寿司 · シャリ · 酢飯</span>
+    <span class="moldura__rotulo moldura__rotulo--c">Sushi, balcão e rodízio</span>
+    <span class="moldura__rotulo moldura__rotulo--d">Liberdade · São Paulo</span>
+  </div>
+  <h1 class="hero__palavra" aria-label="Shari" data-fit="0.95"><span>S</span><span>H</span><span>A</span><span>R</span><span>I</span></h1>
+  <canvas class="petalas" data-camada="meio" aria-hidden="true"></canvas>
+  <img class="hero__barca" src="./img/barca.webp" alt="Barca de sushi com nigiris, sashimi de salmão e uramakis" width="1491" height="596" />
+  <img class="hero__solto hero__hashi" data-arrasta src="./img/hashi.webp" alt="" width="800" height="800" draggable="false" />
+  <img class="hero__solto hero__hashi2" data-arrasta src="./img/hashi.webp" alt="" width="800" height="800" draggable="false" />
+  <img class="hero__solto hero__pratinho" src="./img/pratinho.webp" alt="" width="800" height="800" />
+  <img class="hero__solto hero__shoyu" src="./img/shoyu.webp" alt="" width="800" height="800" />
+  <canvas class="petalas" data-camada="frente" aria-hidden="true"></canvas>
+  <p class="hero__etiqueta">Arroz temperado na casa</p>
+  <svg class="selo" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="98" />
+    <defs><path id="selo-volta" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0" /></defs>
+    <text><textPath href="#selo-volta" textLength="458" lengthAdjust="spacing">RODÍZIO TODA NOITE • DELIVERY ATÉ 23H •</textPath></text>
+    <text class="selo__meio" x="100" y="114" text-anchor="middle" lang="ja">すし</text>
+  </svg>
+  <p class="hero__frase">Peixe que chega às 6h, arroz temperado às 10h e um balcão que só fecha depois do último temaki.</p>
+  <div class="hero__pedido">
+    <p class="hero__hoje"><span class="ponto"></span>Hoje, das 11h30 às 23h</p>
+    <a class="botao botao--papel" href="#visitar">Pedir delivery</a>
+  </div>
+</section>
+
+    <!-- Faixas que correm (src/motion/faixas.js): os itens ficam aqui, uma vez só; o JS repete o bastante para emendar.
+     Item com miniatura: texto + <img> redonda (200 × 200); sem foto, troque a <img> por <span class="faixa__bola"></span>.
+     A faixa de volta usa os mesmos itens, na ordem inversa. --antes: a cor da seção de cima (aqui, o hero). -->
+<div class="faixas" aria-label="Pratos da casa" style="--antes: var(--cor-hero)">
+  <div class="faixa faixa--tinta">
+    <div class="faixa__trilho" data-itens>
+      <span class="faixa__item">Nigiri<img src="./img/mini/nigiri.webp" alt="" width="200" height="200"></span>
+      <span class="faixa__item">Temaki<img src="./img/mini/temaki.webp" alt="" width="200" height="200"></span>
+      <span class="faixa__item">Uramaki<img src="./img/mini/uramaki.webp" alt="" width="200" height="200"></span>
+      <span class="faixa__item">Sashimi<img src="./img/mini/combinado.webp" alt="" width="200" height="200"></span>
+      <span class="faixa__item">Hot roll<img src="./img/mini/hotroll.webp" alt="" width="200" height="200"></span>
+      <span class="faixa__item">Gyoza<img src="./img/mini/gyoza.webp" alt="" width="200" height="200"></span>
+      <span class="faixa__item">Joe<img src="./img/mini/combinado.webp" alt="" width="200" height="200"></span>
+      <span class="faixa__item">Hossomaki<img src="./img/mini/uramaki.webp" alt="" width="200" height="200"></span>
+    </div>
+  </div>
+  <div class="faixa faixa--papel"><div class="faixa__trilho faixa__trilho--volta" data-volta></div></div>
+</div>
+
+    <!-- O dia em horários (src/motion/dia.js): uma <article class="hora"> por horário, quantas quiser (3 a 6 ficam bem).
+     data-cor e data-texto: o fundo e o texto da hora; data-num e data-num-sombra: a cor do número gigante e da sombra
+     dele. Tudo pelo nome do papel em tokens.css (fria, papel, acento, tinta, hero, quente) ou uma cor #hex. -->
+<section class="dia" id="dia" aria-label="O dia no Shari">
+  <div class="dia__palco">
+    <article class="hora" data-cor="fria" data-texto="papel" data-num="papel">
+      <h2 class="hora__num">06h</h2>
+      <h3 class="hora__titulo">O peixe chega</h3>
+      <p class="hora__texto">Salmão, atum e peixe branco direto da Ceagesp, no gelo. O sushiman escolhe peça por peça antes de a cidade acordar.</p>
+      <div class="hora__fotos">
+        <img src="./img/dia/06h-peixe.webp" alt="Sushiman entrando na cozinha com um salmão inteiro no gelo" width="960" height="1200" loading="lazy" />
+        <img src="./img/dia/06h-corte.webp" alt="Mãos conferindo um filé de salmão na tábua" width="960" height="1200" loading="lazy" />
+      </div>
+    </article>
+    <article class="hora" data-cor="papel" data-texto="tinta" data-num="hero">
+      <h2 class="hora__num">10h</h2>
+      <h3 class="hora__titulo">O arroz descansa</h3>
+      <p class="hora__texto">Doze quilos de arroz por dia, temperado com vinagre de arroz e abanado na tina de madeira até ficar morno.</p>
+      <div class="hora__fotos">
+        <img src="./img/dia/10h-arroz.webp" alt="Arroz de sushi sendo abanado na tina de madeira" width="960" height="1200" loading="lazy" />
+        <img src="./img/dia/10h-mise.webp" alt="Balcão sendo montado com bandejas de peixe" width="960" height="1200" loading="lazy" />
+      </div>
+    </article>
+    <article class="hora" data-cor="acento" data-texto="tinta" data-num="papel">
+      <h2 class="hora__num">12h</h2>
+      <h3 class="hora__titulo">O balcão abre</h3>
+      <p class="hora__texto">Catorze lugares de frente para os sushimen. No almoço, executivo com missoshiru e oito peças por R$ 49.</p>
+      <div class="hora__fotos">
+        <img src="./img/dia/12h-balcao.webp" alt="Sushiman servindo nigiris no balcão na hora do almoço" width="960" height="1200" loading="lazy" />
+        <img src="./img/dia/12h-nigiri.webp" alt="Mãos moldando um nigiri de salmão" width="960" height="1200" loading="lazy" />
+      </div>
+    </article>
+    <article class="hora" data-cor="tinta" data-texto="papel" data-num="quente" data-num-sombra="hero">
+      <h2 class="hora__num">23h</h2>
+      <h3 class="hora__titulo">Último temaki</h3>
+      <p class="hora__texto">O rodízio vai até as 23h e a cozinha só apaga a luz depois do último pedido do delivery.</p>
+      <div class="hora__fotos">
+        <img src="./img/dia/23h-temaki.webp" alt="Sushiman entregando um temaki por cima do balcão à noite" width="960" height="1200" loading="lazy" />
+        <img src="./img/dia/23h-saque.webp" alt="Garrafa de saquê e copinhos no fim da noite" width="960" height="1200" loading="lazy" />
+      </div>
+    </article>
+    <!-- as pílulas saem das horas acima (o texto de .hora__num), em src/motion/dia.js -->
+    <nav class="dia__horas" aria-label="Horários"></nav>
+  </div>
+</section>
+
+    <section class="panorama" aria-label="O salão do Shari">
+  <div class="panorama__palco">
+    <div class="panorama__trilho">
+      <img class="panorama__foto" src="./img/panorama.webp" alt="Salão do Shari à noite: cozinha aberta, balcão com três sushimen e mesas de rodízio" width="3000" height="1000" loading="lazy" />
+      <p class="panorama__nota" style="--x: 14%; --y: 30%">A tábua<br /><b>Salmão cortado na hora</b></p>
+      <p class="panorama__nota" style="--x: 47%; --y: 22%">O balcão<br /><b>3 sushimen, 14 lugares</b></p>
+      <p class="panorama__nota" style="--x: 80%; --y: 28%">O salão<br /><b>Rodízio das 18h às 23h</b></p>
+    </div>
+    <div class="panorama__titulo">
+      <p class="panorama__kata" lang="ja">いただきます</p>
+      <h2 data-fit="0.9">Itadakimasu!</h2>
+      <p class="panorama__legenda">É o "bom apetite" de lá. Aqui, a gente diz no balcão, no salão e na sua casa.</p>
+    </div>
+  </div>
+</section>
+
+    <section class="cardapio" id="cardapio" aria-label="Cardápio">
+  <div class="cardapio__palco">
+    <h2 class="cardapio__palavra" data-fit="0.9">SUSHI</h2>
+    <div class="cardapio__fila">
+      <article class="prato prato--papel">
+        <span class="prato__selo">Mais pedido</span>
+        <img src="./img/cardapio/prato-combinado.webp" alt="Combinado de 32 peças" width="800" height="800" loading="lazy" />
+        <div class="prato__topo"><h3>Combinado</h3><p class="prato__preco">R$ 129</p></div>
+        <p class="prato__info">32 peças · serve 2</p>
+        <p class="prato__desc">Nigiri, sashimi, uramaki, hossomaki e joe de salmão.</p>
+      </article>
+      <article class="prato prato--quente">
+        <img src="./img/cardapio/prato-nigiri.webp" alt="Dois nigiris de salmão" width="800" height="800" loading="lazy" />
+        <div class="prato__topo"><h3>Nigiri</h3><p class="prato__preco">R$ 18</p></div>
+        <p class="prato__info">2 peças</p>
+        <p class="prato__desc">Arroz morno, salmão cortado na hora e um toque de wasabi.</p>
+      </article>
+      <article class="prato prato--acento">
+        <img src="./img/cardapio/prato-temaki.webp" alt="Temaki de salmão" width="800" height="800" loading="lazy" />
+        <div class="prato__topo"><h3>Temaki</h3><p class="prato__preco">R$ 34</p></div>
+        <p class="prato__info">1 cone</p>
+        <p class="prato__desc">Nori crocante, salmão em cubos, cream cheese e cebolinha.</p>
+      </article>
+      <article class="prato prato--papel">
+        <img src="./img/cardapio/prato-uramaki.webp" alt="Uramaki filadélfia" width="800" height="800" loading="lazy" />
+        <div class="prato__topo"><h3>Filadélfia</h3><p class="prato__preco">R$ 39</p></div>
+        <p class="prato__info">8 peças</p>
+        <p class="prato__desc">Salmão, cream cheese e gergelim por fora.</p>
+      </article>
+      <article class="prato prato--hero">
+        <img src="./img/cardapio/prato-hotroll.webp" alt="Hot roll com molho tarê" width="800" height="800" loading="lazy" />
+        <div class="prato__topo"><h3>Hot roll</h3><p class="prato__preco">R$ 36</p></div>
+        <p class="prato__info">10 peças</p>
+        <p class="prato__desc">Empanado na hora, molho tarê e cebolinha.</p>
+      </article>
+      <article class="prato prato--quente">
+        <img src="./img/cardapio/prato-gyoza.webp" alt="Gyoza na chapa" width="800" height="800" loading="lazy" />
+        <div class="prato__topo"><h3>Gyoza</h3><p class="prato__preco">R$ 32</p></div>
+        <p class="prato__info">6 unidades</p>
+        <p class="prato__desc">Recheio de porco e legumes, fundo crocante na chapa.</p>
+      </article>
+    </div>
+    <a class="botao botao--acento cardapio__botao" href="#visitar">Ver o cardápio inteiro</a>
+  </div>
+</section>
+
+    <section class="mural" aria-label="Mural do balcão">
+  <div class="mural__topo">
+    <h2>Mural do balcão</h2>
+    <p>As fotos que vocês mandam ficam aqui. <span class="mural__dica">Arraste para mexer.</span></p>
+  </div>
+  <div class="mural__campo">
+    <figure class="polaroid" style="--x: 3%; --y: 4%; --r: -7deg">
+      <img src="./img/mural/mural-amigos.webp" alt="Amigos em volta de uma mesa de rodízio" width="800" height="800" loading="lazy" />
+      <figcaption>“Pedimos a barca três vezes. O garçom já sabia.”<cite>Bruna · Vila Mariana</cite></figcaption>
+    </figure>
+    <figure class="polaroid" style="--x: 27%; --y: 16%; --r: 5deg">
+      <img src="./img/mural/mural-casal.webp" alt="Casal comendo no balcão" width="800" height="800" loading="lazy" />
+      <figcaption>“Sentamos no balcão e o sushiman foi mandando. Melhor decisão do ano.”<cite>Rafael e Ana · Aclimação</cite></figcaption>
+    </figure>
+    <figure class="polaroid" style="--x: 51%; --y: 2%; --r: -3deg">
+      <img src="./img/mural/mural-delivery.webp" alt="Bandeja de delivery aberta na mesa da sala" width="800" height="800" loading="lazy" />
+      <figcaption>“Domingo sem Shari não é domingo.”<cite>Camila · Cambuci</cite></figcaption>
+    </figure>
+    <figure class="polaroid" style="--x: 68%; --y: 14%; --r: 6deg">
+      <img src="./img/mural/mural-crianca.webp" alt="Criança segurando um temaki" width="800" height="800" loading="lazy" />
+      <figcaption>“O Theo pediu temaki de aniversário. Sete anos.”<cite>Marcos · Saúde</cite></figcaption>
+    </figure>
+    <figure class="polaroid" style="--x: 14%; --y: 58%; --r: 4deg">
+      <img src="./img/mural/mural-brinde.webp" alt="Colegas brindando com saquê no balcão" width="800" height="800" loading="lazy" />
+      <figcaption>“Happy hour da firma virou rodízio fixo de quinta.”<cite>Equipe da Paulista</cite></figcaption>
+    </figure>
+    <figure class="polaroid" style="--x: 54%; --y: 58%; --r: -5deg">
+      <img src="./img/mural/mural-fachada.webp" alt="Fachada do restaurante à noite com lanternas vermelhas" width="800" height="800" loading="lazy" />
+      <figcaption>“A fila anda rápido. E vale cada minuto.”<cite>Luiza · Liberdade</cite></figcaption>
+    </figure>
+  </div>
+</section>
+
+    <!-- Faixa de avisos antes do fecho (src/motion/faixas.js): item sem miniatura leva a bolinha.
+     --antes: a cor da seção de cima (aqui, o mural). Sem o mural, troque pela cor da seção que ficar antes. -->
+<div class="faixas faixas--uma" aria-hidden="true" style="--antes: var(--cor-quente)">
+  <div class="faixa faixa--tinta faixa--avisos">
+    <div class="faixa__trilho" data-itens>
+      <span class="faixa__item">Shoyu à vontade<span class="faixa__bola"></span></span>
+      <span class="faixa__item">Wasabi ralado na hora<span class="faixa__bola"></span></span>
+      <span class="faixa__item">Rodízio toda noite<span class="faixa__bola"></span></span>
+      <span class="faixa__item">Marque @sharisushi<span class="faixa__bola"></span></span>
+    </div>
+  </div>
+</div>
+
+    <footer class="fecho" id="visitar">
+  <img class="fecho__combinado" src="./img/combinado.webp" alt="Combinado de 32 peças na pedra" width="1600" height="1067" loading="lazy" />
+  <div class="comanda">
+    <div class="comanda__papel">
+      <div class="comanda__topo"><p class="comanda__marca">SHARI</p><p class="comanda__mesa">MESA 07</p></div>
+      <p class="comanda__end">Rua Galvão Bueno, 418 · Liberdade · São Paulo</p>
+      <ul class="comanda__horas">
+        <li><span>Seg a qui</span><i></i><span>11h30 às 23h</span></li>
+        <li><span>Sex e sáb</span><i></i><span>11h30 à 0h</span></li>
+        <li><span>Domingo</span><i></i><span>12h às 22h</span></li>
+        <li><span>Rodízio</span><i></i><span>R$ 119 por pessoa</span></li>
+      </ul>
+      <div class="comanda__links">
+        <a href="#cardapio">Cardápio</a><a href="#dia">Rodízio</a><a href="#topo">Delivery</a>
+        <a class="comanda__tel" href="tel:+551132080418">(11) 3208-0418</a>
+      </div>
+      <a class="botao botao--tinta comanda__botao" href="tel:+551132080418">Reservar mesa</a>
+      <p class="comanda__obrigado">Arigatô! Volte com fome.</p>
+      <p class="comanda__pe">© 2026 Shari · @sharisushi</p>
+    </div>
+  </div>
+  <p class="fecho__palavra" aria-hidden="true" data-fit="0.96">SHARI</p>
+</footer>
+
+  </main>
+  <!-- Selo que segue o cursor sobre as fotos (src/motion/fresco.js): marque com data-fresco o que deve acendê-lo. -->
+<p class="fresco" aria-hidden="true">Fresh!</p>
+
+</body>
+</html>
