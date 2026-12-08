@@ -1,0 +1,117 @@
+.panorama {
+  position: relative;
+  background: var(--cor-tinta);
+  color: var(--cor-papel);
+}
+
+.panorama__palco {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.panorama__trilho {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  aspect-ratio: 2172 / 724;
+}
+
+.panorama__foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.panorama__palco::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--cor-tinta) 82%, transparent) 0%, color-mix(in srgb, var(--cor-tinta) 35%, transparent) 38%, transparent 60%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--cor-tinta) 45%, transparent), transparent 22%);
+  pointer-events: none;
+}
+
+.panorama__nota {
+  position: absolute;
+  z-index: 2;
+  left: var(--x);
+  top: var(--y);
+  padding: 10px 14px 12px;
+  border: 2.5px solid var(--cor-tinta);
+  border-radius: 14px;
+  background: var(--cor-papel);
+  color: var(--cor-tinta);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  box-shadow: var(--sombra-caixa);
+  rotate: -3deg;
+}
+
+.panorama__nota:nth-of-type(even) {
+  rotate: 2deg;
+}
+
+.panorama__nota b {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.panorama__titulo {
+  position: absolute;
+  z-index: 3;
+  left: var(--margem);
+  right: var(--margem);
+  bottom: 6vh;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.panorama__kata {
+  font-family: var(--ff-display);
+  font-size: clamp(16px, 1.6vw, 24px);
+  letter-spacing: 0.4em;
+  color: var(--cor-acento);
+}
+
+.panorama__titulo h2 {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: 11vw;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--cor-quente);
+  text-shadow: var(--sombra);
+}
+
+.panorama__legenda {
+  max-width: 44ch;
+  margin-top: 10px;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .panorama__nota {
+    font-size: 12px;
+  }
+
+  .panorama__nota b {
+    font-size: 13px;
+  }
+
+  .panorama__titulo {
+    bottom: 5vh;
+  }
+}

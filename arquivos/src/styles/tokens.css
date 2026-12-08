@@ -1,0 +1,59 @@
+/* Cores em papéis, nunca pelo nome: trocar a paleta é mudar só este bloco (e a cor de fundo do <head> do index.html).
+   A paleta padrão é a "shari" (os nomes do sushi ficam como apelido). ?tema=matcha e ?tema=rosa mostram outras duas.
+   Regra de contraste: texto creme (--cor-papel) só sobre --cor-hero, --cor-fria e --cor-tinta; texto escuro
+   (--cor-tinta) sobre --cor-papel, --cor-quente e --cor-acento. A sombra dura dos títulos é sempre --cor-tinta, então
+   --cor-hero e --cor-fria precisam ser médios ou escuros, mas não pretos. */
+:root {
+  --cor-hero: #e5322b;    /* atum: hero, fecho, logo */
+  --cor-papel: #f7eedb;   /* arroz: texto sobre cor, comanda, cards claros */
+  --cor-tinta: #16181b;   /* nori: sombra dura, texto, botão escuro */
+  --cor-fria: #1e3a8a;    /* índigo: abertura, cardápio, etiqueta, 1ª hora do dia */
+  --cor-quente: #ff8a5c;  /* salmão: mural, palavras gigantes, pétalas do meio */
+  --cor-acento: #a8c83a;  /* wasabi: selo, foco, botão de destaque, ponto "aberto agora" */
+  --cor-destaque: #ffe14a; /* o selo "Fresh!" que segue o cursor */
+  /* sombra projetada dos recortes e das fotos: o hero escurecido, para a sombra ter a cor do fundo */
+  --cor-sombra: color-mix(in srgb, var(--cor-hero) 30%, black);
+
+  --ff-display: 'Dela Gothic One', 'Arial Black', system-ui, sans-serif;
+  --ff-texto: 'Zen Kaku Gothic New', system-ui, sans-serif;
+
+  /* sombra dura dos títulos: proporcional ao tamanho da letra */
+  --sombra: 0.055em 0.055em 0 var(--cor-tinta);
+  --sombra-caixa: 5px 5px 0 var(--cor-tinta);
+
+  --raio: 22px;
+  --borda: 6px;
+  --margem: clamp(16px, 3vw, 44px);
+  --nav-h: 96px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-tema='matcha'] {
+  --cor-hero: #3d7a3a;
+  --cor-papel: #f4eedd;
+  --cor-tinta: #1b1d17;
+  --cor-fria: #6b2d1f;
+  --cor-quente: #f2a65a;
+  --cor-acento: #e9c46a;
+  --cor-destaque: #fff1a8;
+}
+
+:root[data-tema='rosa'] {
+  --cor-hero: #d93f7a;
+  --cor-papel: #fff1e6;
+  --cor-tinta: #1d1630;
+  --cor-fria: #34307a;
+  --cor-quente: #ffb35c;
+  --cor-acento: #7fd6c2;
+  --cor-destaque: #fff27a;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --nav-h: 74px;
+    --borda: 4px;
+    --raio: 16px;
+    --sombra-caixa: 3px 3px 0 var(--cor-tinta);
+  }
+}

@@ -1,0 +1,19 @@
+/* Os @import vêm antes de qualquer regra: depois de um @font-face o navegador ignora todos. */
+@import '@fontsource/dela-gothic-one/latin-400.css';
+@import '@fontsource/dela-gothic-one/latin-ext-400.css';
+@import '@fontsource/zen-kaku-gothic-new/latin-400.css';
+@import '@fontsource/zen-kaku-gothic-new/latin-500.css';
+@import '@fontsource/zen-kaku-gothic-new/latin-700.css';
+@import '@fontsource/zen-kaku-gothic-new/latin-ext-400.css';
+@import '@fontsource/zen-kaku-gothic-new/latin-ext-500.css';
+@import '@fontsource/zen-kaku-gothic-new/latin-ext-700.css';
+
+/* só os caracteres usados (シャリ, すし, いただきます): o japonês inteiro da fonte pesa 1 MB */
+@font-face {
+  font-family: 'Dela Gothic One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/dela-gothic-jp.woff2') format('woff2');
+  unicode-range: U+3040-30FF;
+}

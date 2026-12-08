@@ -1,0 +1,45 @@
+<!-- O dia em horários (src/motion/dia.js): uma <article class="hora"> por horário, quantas quiser (3 a 6 ficam bem).
+     data-cor e data-texto: o fundo e o texto da hora; data-num e data-num-sombra: a cor do número gigante e da sombra
+     dele. Tudo pelo nome do papel em tokens.css (fria, papel, acento, tinta, hero, quente) ou uma cor #hex. -->
+<section class="dia" id="dia" aria-label="O dia no Shari">
+  <div class="dia__palco">
+    <article class="hora" data-cor="fria" data-texto="papel" data-num="papel">
+      <h2 class="hora__num">06h</h2>
+      <h3 class="hora__titulo">O peixe chega</h3>
+      <p class="hora__texto">Salmão, atum e peixe branco direto da Ceagesp, no gelo. O sushiman escolhe peça por peça antes de a cidade acordar.</p>
+      <div class="hora__fotos">
+        <img src="/img/dia/06h-peixe.webp" alt="Sushiman entrando na cozinha com um salmão inteiro no gelo" width="960" height="1200" loading="lazy" />
+        <img src="/img/dia/06h-corte.webp" alt="Mãos conferindo um filé de salmão na tábua" width="960" height="1200" loading="lazy" />
+      </div>
+    </article>
+    <article class="hora" data-cor="papel" data-texto="tinta" data-num="hero">
+      <h2 class="hora__num">10h</h2>
+      <h3 class="hora__titulo">O arroz descansa</h3>
+      <p class="hora__texto">Doze quilos de arroz por dia, temperado com vinagre de arroz e abanado na tina de madeira até ficar morno.</p>
+      <div class="hora__fotos">
+        <img src="/img/dia/10h-arroz.webp" alt="Arroz de sushi sendo abanado na tina de madeira" width="960" height="1200" loading="lazy" />
+        <img src="/img/dia/10h-mise.webp" alt="Balcão sendo montado com bandejas de peixe" width="960" height="1200" loading="lazy" />
+      </div>
+    </article>
+    <article class="hora" data-cor="acento" data-texto="tinta" data-num="papel">
+      <h2 class="hora__num">12h</h2>
+      <h3 class="hora__titulo">O balcão abre</h3>
+      <p class="hora__texto">Catorze lugares de frente para os sushimen. No almoço, executivo com missoshiru e oito peças por R$ 49.</p>
+      <div class="hora__fotos">
+        <img src="/img/dia/12h-balcao.webp" alt="Sushiman servindo nigiris no balcão na hora do almoço" width="960" height="1200" loading="lazy" />
+        <img src="/img/dia/12h-nigiri.webp" alt="Mãos moldando um nigiri de salmão" width="960" height="1200" loading="lazy" />
+      </div>
+    </article>
+    <article class="hora" data-cor="tinta" data-texto="papel" data-num="quente" data-num-sombra="hero">
+      <h2 class="hora__num">23h</h2>
+      <h3 class="hora__titulo">Último temaki</h3>
+      <p class="hora__texto">O rodízio vai até as 23h e a cozinha só apaga a luz depois do último pedido do delivery.</p>
+      <div class="hora__fotos">
+        <img src="/img/dia/23h-temaki.webp" alt="Sushiman entregando um temaki por cima do balcão à noite" width="960" height="1200" loading="lazy" />
+        <img src="/img/dia/23h-saque.webp" alt="Garrafa de saquê e copinhos no fim da noite" width="960" height="1200" loading="lazy" />
+      </div>
+    </article>
+    <!-- as pílulas saem das horas acima (o texto de .hora__num), em src/motion/dia.js -->
+    <nav class="dia__horas" aria-label="Horários"></nav>
+  </div>
+</section>

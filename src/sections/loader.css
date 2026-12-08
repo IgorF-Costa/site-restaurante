@@ -1,0 +1,83 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--cor-fria);
+  color: var(--cor-papel);
+  /* cores do desenho do nigiri (só da abertura) */
+  --nigiri-graos: #e6d8b8;
+  --nigiri-peixe: #ff7d4a;
+  --nigiri-gordura: #ffd9c2;
+}
+
+.loader__box {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.nigiri {
+  width: min(52vw, 260px);
+  overflow: visible;
+}
+
+.nigiri__sombra {
+  fill: rgba(0, 0, 0, 0.28);
+}
+
+.nigiri__arroz > path {
+  fill: var(--cor-papel);
+  stroke: var(--cor-tinta);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.nigiri__graos ellipse {
+  fill: var(--nigiri-graos);
+}
+
+.nigiri__wasabi {
+  fill: var(--cor-acento);
+  stroke: var(--cor-tinta);
+  stroke-width: 4;
+}
+
+.nigiri__salmao {
+  fill: var(--nigiri-peixe);
+}
+
+.nigiri__gordura path {
+  stroke: var(--nigiri-gordura);
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.nigiri__contorno {
+  fill: none;
+  stroke: var(--cor-tinta);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.nigiri__nori {
+  fill: var(--cor-tinta);
+}
+
+.loader__passo {
+  font-family: var(--ff-display);
+  font-size: clamp(18px, 2vw, 24px);
+  letter-spacing: 0.01em;
+  min-height: 1.4em;
+}
+
+.loader__onda {
+  position: absolute;
+  top: calc(100% - 1px); /* 1 px por baixo da caixa: sem fresta na subida */
+  left: 0;
+  width: 100%;
+  height: clamp(50px, 8vw, 120px);
+  fill: var(--cor-fria);
+}

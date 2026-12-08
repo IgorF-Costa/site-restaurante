@@ -1,0 +1,34 @@
+<!-- Abertura (src/motion/loader.js): cada parte do desenho com data-passo entra na ordem, do jeito de data-jeito
+     (sobe, estala, cai ou desce), e a legenda troca para o <span> de mesmo número. Para outra cozinha, troque o SVG
+     (ou ponha o logo) e as legendas; o número de passos é livre. -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__box">
+    <svg class="nigiri" viewBox="0 0 240 170" role="img">
+      <ellipse class="nigiri__sombra" data-sombra cx="120" cy="150" rx="92" ry="10" />
+      <g class="nigiri__arroz" data-passo="1" data-jeito="sobe">
+        <path d="M34 112c0-30 34-50 86-50s86 20 86 50c0 20-28 32-86 32s-86-12-86-32z" />
+        <g class="nigiri__graos">
+          <ellipse cx="62" cy="108" rx="7" ry="4" transform="rotate(-20 62 108)" />
+          <ellipse cx="88" cy="124" rx="7" ry="4" transform="rotate(15 88 124)" />
+          <ellipse cx="120" cy="132" rx="7" ry="4" transform="rotate(-8 120 132)" />
+          <ellipse cx="152" cy="124" rx="7" ry="4" transform="rotate(22 152 124)" />
+          <ellipse cx="178" cy="110" rx="7" ry="4" transform="rotate(-25 178 110)" />
+          <ellipse cx="106" cy="114" rx="6" ry="3.5" transform="rotate(30 106 114)" />
+          <ellipse cx="138" cy="112" rx="6" ry="3.5" transform="rotate(-30 138 112)" />
+        </g>
+      </g>
+      <ellipse class="nigiri__wasabi" data-passo="2" data-jeito="estala" cx="120" cy="70" rx="20" ry="8" />
+      <g class="nigiri__peixe" data-passo="3" data-jeito="cai">
+        <clipPath id="peixe-forma"><path d="M22 92c10-38 58-60 112-56 50 4 84 26 86 50 1 10-8 14-20 12-40-6-96-2-148 8-20 4-34 0-30-14z" /></clipPath>
+        <path class="nigiri__salmao" d="M22 92c10-38 58-60 112-56 50 4 84 26 86 50 1 10-8 14-20 12-40-6-96-2-148 8-20 4-34 0-30-14z" />
+        <g clip-path="url(#peixe-forma)" class="nigiri__gordura">
+          <path d="M40 120 90 20" /><path d="M78 120 128 20" /><path d="M116 120 166 20" /><path d="M154 120 204 20" /><path d="M192 120 242 20" />
+        </g>
+        <path class="nigiri__contorno" d="M22 92c10-38 58-60 112-56 50 4 84 26 86 50 1 10-8 14-20 12-40-6-96-2-148 8-20 4-34 0-30-14z" />
+      </g>
+      <rect class="nigiri__nori" data-passo="4" data-jeito="desce" x="104" y="34" width="30" height="104" rx="4" transform="rotate(4 119 86)" />
+    </svg>
+    <p class="loader__passo" aria-live="polite"><span>Lavando o arroz…</span><span>Ralando o wasabi…</span><span>Cortando o salmão…</span><span>Itadakimasu!</span></p>
+  </div>
+  <svg class="loader__onda" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 0h1440v40c-120 50-240 70-360 50S840 20 720 40 480 110 360 100 120 30 0 60z" /></svg>
+</div>

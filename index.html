@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shari · Sushi, balcão e rodízio na Liberdade</title>
+  <meta name="description" content="Restaurante japonês na Liberdade: peixe que chega às 6h, balcão de sushiman, rodízio toda noite e delivery até 23h.">
+  <meta name="theme-color" content="#E5322B">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- primeira pintura: nunca a página crua. O tema (?tema=) e a cor da abertura ligam aqui, antes de qualquer arquivo;
+       a folha do site vem em <link> (segura a pintura até chegar), nunca pelo JS. Ao trocar a paleta em tokens.css,
+       troque aqui a cor de fundo (a --cor-fria do tema, que é a cor da abertura). -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      // [cor da abertura (a --cor-fria), cor do navegador no celular (a --cor-hero)]
+      var temas = { shari: ['#1e3a8a', '#e5322b'], matcha: ['#6b2d1f', '#3d7a3a'], rosa: ['#34307a', '#d93f7a'] };
+      var t = new URLSearchParams(location.search).get('tema');
+      if (!temas[t]) t = 'shari';
+      if (t !== 'shari') d.dataset.tema = t;
+      d.style.backgroundColor = temas[t][0];
+      document.querySelector('meta[name="theme-color"]').content = temas[t][1];
+      d.classList.add('js');
+    })();
+  </script>
+  <style>
+    body { margin: 0; }
+    /* nada de transição no primeiro quadro: a trava sai depois que a abertura termina (main.js) */
+    html:not(.assentou) .botao, html:not(.assentou) .nav a { transition: none !important; }
+    /* as partes do desenho da abertura nascem escondidas e se montam pelo JS; a legenda mostra só o primeiro passo */
+    .js .loader [data-passo] { visibility: hidden; }
+    .loader__passo span:not(:first-child) { display: none; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
+  <link rel="preload" as="image" href="/img/barca.webp" fetchpriority="high">
+</head>
+<body>
+  <!-- @secao loader -->
+  <!-- @secao nav -->
+  <main>
+    <!-- @secao hero -->
+    <!-- @secao faixas -->
+    <!-- @secao dia -->
+    <!-- @secao panorama -->
+    <!-- @secao cardapio -->
+    <!-- @secao mural -->
+    <!-- @secao avisos -->
+    <!-- @secao fecho -->
+  </main>
+  <!-- @secao fresco -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
